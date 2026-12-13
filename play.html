@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=contain">
 <meta name="description" content="选一件素胚，指尖扎花，拨水调色，留住属于自己的那一抹蓝。">
-<script>if(window.self!==window.top&&location.search.includes('studio'))document.documentElement.className='inStudio';</script>
 <title>云水一染 · 万物生色</title>
+<link rel="icon" href="data:,">
 <meta name="theme-color" content="#101d24">
 <style>*{box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 :root{--font:"Songti SC","STSong","Source Han Serif CN","Noto Serif CJK SC","SimSun",serif;--ivory:#fff3d7;--gold:#f5cd8b;--safe:0px;--foot:0px;--c:48px;--btn:50px;--fontBtn:17px}
@@ -505,9 +505,6 @@ body.mini[data-stage=result] #actions #go{letter-spacing:.01em}
 @media(prefers-reduced-motion:reduce){
  #panel *,#panel *::before,#atmosphere *{animation:none!important;transition:none!important}
 }
-/* The host handles device insets around the embedded workspace. */
-.inStudio{--safe:2px;--foot:2px}
-.inStudio #safe{height:2px;width:2px}
 #zoomPane{max-height:68%;max-width:92vw;aspect-ratio:1;width:min(90vw,65vh);overflow:hidden;border-radius:5px;flex:none;touch-action:none}
 #zoomPane img{display:block;width:100%;height:100%;object-fit:contain;max-height:none;touch-action:none;transform-origin:center;-webkit-touch-callout:default}
 #saveView #zoomPane{height:min(65vh,90vw)}
@@ -601,8 +598,8 @@ body.snug #leaf button{height:42px}
 body.snug #library #book button canvas{min-height:6px}
 body.wide #actions #go:disabled{letter-spacing:0}
 @media (orientation:landscape){
- html:not(.inStudio) #safe{margin:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
- html:not(.inStudio) body.wide #sheet{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+ html #safe{margin:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+ html body.wide #sheet{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 }
 </style>
 </head>
@@ -5501,13 +5498,12 @@ $('idea').onclick=idea;
 $('reset').onclick=()=>{ink.reset(++seed);clearMix();audio.play('tap')};
 $('again').onclick=restart;
 $('audio').onclick=()=>{
- muted=hostQuiet?false:!muted;audio.mute(muted||hostQuiet);$('audio').setAttribute('aria-pressed',muted);
+ muted=!muted;audio.mute(muted);$('audio').setAttribute('aria-pressed',muted);
  const title=muted?'打开声音':'静音';$('audio').title=title;$('audio').setAttribute('aria-label',title);
  $('audio').querySelector('use').setAttribute('href',muted?'#muted':'#volume');
- if(hostQuiet&&parent!==window){parent.postMessage('studio:focus',location.origin)}
  if(!muted)audio.play('tap')
 };
-let shareFile=null, hostQuiet=false;
+let shareFile=null;
 const shareTap=$('shareArt');
 shareTap.onclick=async()=>{
  if(!shareFile||!navigator.share)return;
@@ -5621,22 +5617,6 @@ function adjustSize(){
 addEventListener('resize',()=>{
  clearTimeout(resizeTick);resizeTick=setTimeout(adjustSize,80)
 });
-if(parent!==window&&document.documentElement.classList.contains('inStudio')){
- window.addEventListener('message',e=>{
-  if(e.source!==parent||e.origin!==location.origin)return;
-  if(e.data==='studio:video'||e.data==='studio:art'){
-    hostQuiet=e.data==='studio:video';audio.mute(hostQuiet||muted);
-    if(hostQuiet){
-     $('audio').querySelector('use').setAttribute('href','#muted');
-     $('audio').setAttribute('aria-label','切回染坊声音')
-    }else{
-     $('audio').querySelector('use').setAttribute('href',muted?'#muted':'#volume');
-     $('audio').setAttribute('aria-label',muted?'打开声音':'静音')
-    }
-  }
- });
- parent.postMessage('studio:ready',location.origin)
-}
 initBook();icons();finishes();choose(6);pick(0);phase('tie');layout();if(L)draw(.016);else redraw();defer();
 
 })();
