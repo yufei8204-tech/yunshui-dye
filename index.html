@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c2024">
+<meta name="description" content="看一段蓝染手作，选一件素胚，用指尖拨开靛青，染一朵自己的花。">
+<meta property="og:title" content="云水一染 · 万物生色">
+<meta property="og:image" content="https://yufei8204-tech.github.io/yunshui-dye/cover.jpg">
+<link rel="icon" href="data:,">
+<title>云水一染 · 万物生色</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;margin:0;height:100%;overflow:hidden;background:#07181b;color:#fff1d6;font-family:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif}
+#site{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:flex;flex-direction:column;align-items:stretch;overflow:hidden;background:radial-gradient(ellipse at 22% 3%,#304640,#112d30 47%,#07181c)}
+#side{flex:none;min-width:0;display:flex;flex-direction:column;justify-content:center}
+#scene{position:relative;background:#061619 url(cover.jpg) center / cover;overflow:hidden;height:var(--vh);isolation:isolate}
+#scene:before{content:'';position:absolute;inset:-30px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:#011a23aa;z-index:-1}
+#film{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer;outline:none}
+#film:fullscreen{object-fit:contain;background:black}
+#strip{border-block:1px solid #dec89a45;height:46px;display:flex;align-items:center;background:linear-gradient(162deg,#22403e,#10292b 57%,#102325);padding:0 6px;gap:1px;box-shadow:0 5px 18px #020e1026}
+button{appearance:none;background:none;border:0;color:inherit;cursor:pointer;touch-action:manipulation;font:500 14px/1 inherit;font-family:inherit;font-size:14px;letter-spacing:.06em;min-width:44px;height:44px;padding:0 9px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+button:active{background:#fff2;transform:scale(.97)}
+button:focus-visible{outline:2px solid #f6cd82;outline-offset:-3px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#play svg{fill:#f1d8a7;stroke:none}
+#zoom{margin-left:auto}
+#expand{color:#ffdc9d;position:relative;letter-spacing:.08em}
+#expand:before{content:'';height:16px;position:absolute;left:-2px;width:1px;background:#e5c28755}
+#progress{width:100%;position:absolute;bottom:0;left:0;height:2px;background:#f5d198;transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+#area{position:relative;min-height:0;min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#art{display:block;flex:1;min-height:0;width:100%;height:100%;border:0;background:#0d2328}
+#caption,#explainer,#return{display:none}
+#site.sideways{flex-direction:row}
+.sideways #side{width:var(--sw);box-shadow:inset -1px 0 0 #e4c68d39}
+.sideways #scene{height:auto;aspect-ratio:1280/694}
+.sideways #caption{display:flex;align-items:center;gap:12px;justify-content:center;font-size:clamp(17px,1.55vw,26px);letter-spacing:.22em;margin:0 0 21px;color:#f7e4ba}
+#caption:before,#caption:after{content:"";height:1px;width:10%;background:#d8bc8360}
+#caption small{font-size:.6em;font-weight:400;letter-spacing:.12em}
+#site.card #area{gap:clamp(12px,3vh,26px)}
+#site.card #art{height:auto;flex:none;aspect-ratio:16/9;width:min(100%,var(--cw,100%));box-shadow:0 2px 16px #020d0e66}
+#site.card #explainer{display:block;text-align:center;font-size:14px;line-height:1.6;color:#ecd8ae;letter-spacing:.14em}
+#site.tiny #strip{padding:0 2px;gap:0;justify-content:space-evenly}
+.tiny #strip button{padding:0 6px;letter-spacing:0}
+.tiny #caption small,.tiny #strip span{display:none}
+.tiny #zoom{margin-left:0}
+#site.focused #side,#site.focused #explainer{display:none}
+#site.focused #return{display:flex;height:42px;width:100%;flex:none;color:#f2d7a6;border-radius:0;border-bottom:1px solid #ead1a533;letter-spacing:.14em;background:#112c2d}
+#site.focused #return svg{width:15px}
+#site.focused.sideways #return{writing-mode:vertical-rl;height:100%;width:44px;letter-spacing:.18em;border:0;border-right:1px solid #ead1a544}
+#site.focused.sideways #return svg{transform:rotate(90deg)}
+@media(max-height:370px){#site #caption{margin-bottom:12px}}
+@media(max-height:300px){#site #caption,#site #explainer{display:none}}
+</style>
+</head>
+<body>
+<main id="site">
+<section id="side" aria-label="扎染影像">
+<h1 id="caption">蓝染手记<small>万物生色</small></h1>
+<div id="scene"><video id="film" poster="cover.jpg" preload="metadata" muted playsinline webkit-playsinline loop aria-label="蓝染手作原片"></video><div id="progress"></div></div>
+<nav id="strip" aria-label="影像和创作">
+<button id="play" aria-label="播放视频"><svg viewBox="0 0 24 24"><path id="playIcon" d="M6 3 21 12 6 21Z"/></svg></button>
+<button id="sound" aria-label="开启视频原声" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5z"/><path id="wave" d="m16 9 6 6m-6 0 6-6"/></svg><span>原声</span></button>
+<button id="zoom" aria-label="放大视频"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<button id="expand" aria-label="全屏创作"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-7 7M4 20l7-7"/></svg><span>全屏创作</span></button>
+</nav>
+</section>
+<button id="return"><svg viewBox="0 0 18 18"><path d="m3 6 6 6 6-6"/></svg>展开视频</button>
+<section id="area" aria-label="云水一染">
+<div id="explainer">轻触素布扎花，入水见色</div>
+<iframe id="art" allow="web-share; autoplay" title="云水一染 · 万物生色" src="play.html?studio"></iframe>
+</section>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const box=by('site'),film=by('film'),art=by('art'),play=by('play'),sound=by('sound');
+let full=location.hash==='#studio',wanted=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData;
+let userAudio=false,attached=false;
+function size(){
+ const W=box.clientWidth,H=box.clientHeight,side=W>H,sw=Math.min(Math.round(W*.36),Math.max(204,Math.round(W-535)),510);
+ const filmH=Math.min(W*694/1280,H*.338,Math.max(140,H-Math.max(W+1,467)-46));
+ const card=!full&&(side?(W-sw<510||H<270):(H-filmH-46<Math.max(413,W)));
+ box.classList.toggle('focused',full);box.classList.toggle('card',card);
+ box.classList.toggle('sideways',side);box.classList.toggle('tiny',side&&sw<300||W<310);
+ box.style.setProperty('--sw',sw+'px');
+ box.style.setProperty('--vh',Math.round(card?Math.min(W*694/1280,H*.44):filmH)+'px');
+ box.style.setProperty('--cw',Math.floor(Math.min(482,(H-68)*16/9))+'px')
+}
+function message(){art.contentWindow?.postMessage(!film.muted&&!film.paused?'studio:video':'studio:art',location.origin)}
+function refresh(){
+ const on=!film.paused&& !film.ended;
+ by('playIcon').setAttribute('d',on?'M5 4h5v16H5z M14 4h5v16h-5z':'M6 3 21 12 6 21Z');
+ play.setAttribute('aria-label',on?'暂停视频':'播放视频');
+ sound.setAttribute('aria-label',film.muted?'开启视频原声':'关闭视频原声');
+ sound.setAttribute('aria-pressed',!film.muted);
+ by('wave').setAttribute('d',film.muted?'m16 9 6 6m-6 0 6-6':'M15 8q4 4 0 8m3-11q7 7 0 14');
+ message()
+}
+function load(){if(!attached){attached=true;film.src='film.mp4'}}
+function update(){
+ size();
+ if(full||document.hidden||!wanted){film.pause();refresh();return}
+ load();film.muted=!userAudio;
+ film.play().catch(refresh)
+}
+function toggle(){wanted=film.paused;update()}
+play.onclick=toggle;film.onclick=()=>{if(!film.controls)toggle()};
+sound.onclick=()=>{userAudio=film.muted;film.muted=!userAudio;wanted=true;update()};
+by('zoom').onclick=async()=>{
+ load();wanted=true;update();
+ try{if(film.requestFullscreen)await film.requestFullscreen();else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen();else throw Error()}
+ catch{film.controls=true}
+};
+document.addEventListener('fullscreenchange',()=>{film.controls=!!document.fullscreenElement;if(!film.controls)refresh()});
+by('expand').onclick=()=>{if(!full){history.pushState({studio:true},'','#studio');full=true;update()}};
+by('return').onclick=()=>{if(history.state?.studio)history.back();else{history.replaceState(null,'',location.pathname+location.search);full=false;update()}};
+window.addEventListener('popstate',()=>{full=location.hash==='#studio';update()});
+window.addEventListener('message',e=>{
+ if(e.source!==art.contentWindow||e.origin!==location.origin)return;
+ if(e.data==='studio:focus'){userAudio=false;film.muted=true;refresh()}
+ if(e.data==='studio:ready')message()
+});
+film.addEventListener('timeupdate',()=>{if(film.duration)by('progress').style.transform='scaleX('+film.currentTime/film.duration+')'});
+for(const ev of ['play','pause','volumechange','ended','error'])film.addEventListener(ev,refresh);
+document.addEventListener('visibilitychange',update);
+window.addEventListener('pagehide',()=>film.pause());window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+window.addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(box);
+size();if(!full&&!navigator.connection?.saveData)load();update();
+</script>
+</body></html>
